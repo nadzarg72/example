@@ -1,0 +1,154 @@
+/* --- HERO SECTION --- */
+.hero-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    box-shadow: var(--shadow-md);
+}
+
+.hero-img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+    /* Efek Zoom halus saat load */
+    animation: zoomOutHero 1.5s cubic-bezier(0.2, 1, 0.2, 1) forwards;
+}
+
+@keyframes zoomOutHero {
+    from { transform: scale(1.1); filter: blur(5px); }
+    to { transform: scale(1); filter: blur(0); }
+}
+
+/* Text Overlay di Banner (Opsional agar lebih hidup) */
+.hero-overlay {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    padding: 40px;
+    color: white;
+    transform: translateY(20px);
+    opacity: 0;
+    animation: fadeInUp 0.8s 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- PRODUCT GRID --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); /* Card lebih lebar */
+    gap: 30px;
+    padding-bottom: 60px;
+}
+
+/* --- PRODUCT CARD (MODERN) --- */
+.product-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    position: relative;
+    z-index: 1;
+}
+
+/* Efek Hover: Lift Up + Glow Blue */
+.product-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(11, 61, 145, 0.15);
+    border-color: rgba(11, 61, 145, 0.2);
+    z-index: 2;
+}
+
+/* Gambar Produk */
+.card-img-wrap {
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.prod-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.2, 1, 0.2, 1);
+}
+
+.product-card:hover .prod-img {
+    transform: scale(1.15);
+}
+
+/* SHINE EFFECT (Kilatan Cahaya saat hover) */
+.card-img-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+    transform: skewX(-25deg);
+    z-index: 2;
+    transition: none;
+}
+
+.product-card:hover .card-img-wrap::before {
+    left: 150%;
+    transition: 0.7s ease;
+}
+
+/* Info Produk */
+.prod-info { padding: 20px; }
+
+.prod-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.prod-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.prod-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary);
+    background: linear-gradient(90deg, var(--primary), #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Tombol Cart yang menarik */
+.btn-cart-icon {
+    width: 45px; height: 45px;
+    background: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary);
+    font-size: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.product-card:hover .btn-cart-icon {
+    background: var(--primary);
+    color: var(--accent);
+    transform: rotate(90deg);
+    box-shadow: 0 5px 15px rgba(11, 61, 145, 0.4);
+}
+
+@media (max-width: 768px) {
+    .product-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .card-img-wrap { height: 160px; }
+    .prod-title { font-size: 13px; }
+    .btn-cart-icon { width: 35px; height: 35px; font-size: 18px; }
+}

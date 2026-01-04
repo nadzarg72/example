@@ -1,0 +1,245 @@
+/* === LAYOUT UTAMA === */
+.checkout-wrapper {
+    max-width: 800px; /* Membatasi lebar agar fokus di tengah */
+    margin: 0 auto;
+    padding-bottom: 100px; /* Space untuk footer sticky */
+}
+
+/* === CARD MODERN (GLASSMORPHISM) === */
+.card-form {
+    background: rgba(255, 255, 255, 0.85); /* Sedikit transparan */
+    backdrop-filter: blur(15px);
+    border-radius: 16px; 
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-form:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(11, 61, 145, 0.1);
+}
+
+/* === HEADER CARD === */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 25px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    background: rgba(255,255,255,0.5);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* === ANIMATED ADDRESS STRIPE (Amplop Bergerak) === */
+.address-stripe { 
+    height: 6px; 
+    width: 100%;
+    /* Pola Merah Putih Biru */
+    background: repeating-linear-gradient(
+        -45deg, 
+        #FF6B6B, #FF6B6B 15px, 
+        #ffffff 15px, #ffffff 25px, 
+        #4D96FF 25px, #4D96FF 40px, 
+        #ffffff 40px, #ffffff 50px
+    ); 
+    background-size: 200% 100%; /* Agar bisa digerakkan */
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 5;
+    animation: moveStripe 2s linear infinite; /* Animasi Jalan */
+}
+
+@keyframes moveStripe {
+    0% { background-position: 0 0; }
+    100% { background-position: 50px 0; }
+}
+
+/* === FORM MODERN INPUT === */
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.input-wrapper { position: relative; }
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%; /* Tengah vertikal */
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 18px;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+}
+
+.form-area + .input-icon { top: 20px; transform: none; } /* Ikon textarea di atas */
+
+.form-input, .form-select, .form-area {
+    width: 100%;
+    padding: 14px 15px 14px 50px; /* Space kiri untuk ikon */
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    outline: none;
+    font-family: inherit;
+    color: var(--text-dark);
+}
+
+/* Efek Fokus Input */
+.form-input:focus, .form-select:focus, .form-area:focus {
+    background: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(11, 61, 145, 0.1);
+}
+
+/* Ikon ikut berubah warna saat input fokus */
+.form-input:focus + .input-icon,
+.form-select:focus + .input-icon,
+.form-area:focus + .input-icon {
+    color: var(--primary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.form-area:focus + .input-icon { transform: scale(1.1); }
+
+/* === ORDER ITEM SUMMARY === */
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.6);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.img-wrapper {
+    width: 80px; height: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.item-details h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: var(--primary-dark);
+}
+
+.variant { font-size: 12px; color: #64748b; background: #eef2f6; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 5px;}
+
+.item-total { font-weight: 800; color: var(--primary); font-size: 18px; }
+
+/* === PAYMENT SELECTION (GRID) === */
+.payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.payment-card input[type="radio"] { display: none; }
+
+.payment-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    background: #fff;
+    opacity: 0.8;
+}
+
+/* Efek Hover Payment */
+.payment-content:hover { border-color: #cbd5e1; opacity: 1; }
+
+/* STATE: CHECKED */
+.payment-card input:checked + .payment-content {
+    border-color: var(--primary);
+    background: #f0f9ff;
+    box-shadow: 0 4px 15px rgba(11, 61, 145, 0.15);
+    opacity: 1;
+}
+
+.payment-icon { font-size: 24px; color: #94a3b8; transition: 0.3s; }
+.payment-card input:checked + .payment-content .payment-icon { color: var(--primary); }
+
+.check-circle {
+    position: absolute; top: 10px; right: 10px;
+    width: 20px; height: 20px;
+    background: var(--primary);
+    border-radius: 50%;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    opacity: 0; transform: scale(0);
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.payment-card input:checked + .payment-content .check-circle { opacity: 1; transform: scale(1); }
+
+/* === FOOTER CHECKOUT === */
+.checkout-footer {
+    position: fixed;
+    bottom: 0; left: 0; width: 100%;
+    background: rgba(255, 255, 255, 0.85); /* Glassmorphism */
+    backdrop-filter: blur(20px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
+    z-index: 100;
+    padding: 20px 0;
+    animation: slideUpFooter 0.5s ease-out;
+}
+
+@keyframes slideUpFooter {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.price-total {
+    font-size: 26px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--primary), #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .payment-grid { grid-template-columns: 1fr; }
+    .checkout-wrapper { padding: 0 15px 120px 15px; } /* Space bawah lebih besar di HP */
+    .footer-content {
+        flex-direction: row; justify-content: space-between; gap: 10px; padding: 0 20px;
+    }
+    .btn-primary { padding: 12px 24px; font-size: 14px; }
+}

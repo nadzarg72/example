@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #0b3d91; /* Royal Blue */
+    --primary-light: #e3f2fd;
+    --bg-body: #f5f5f5; /* Background abu muda */
+    --white: #ffffff;
+    --text-dark: #222222;
+    --text-grey: #757575;
+    --border: #e0e0e0;
+    --shadow: 0 1px 2px 0 rgba(0,0,0,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { background-color: var(--bg-body); color: var(--text-dark); padding-top: 80px; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* === NAVBAR FIXED (Tanpa Search) === */
+.navbar {
+    background: linear-gradient(-180deg, #104bad, #0b3d91);
+    height: 80px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Logo Kiri, Menu Kanan */
+    padding: 0 20px;
+}
+
+.logo { font-size: 24px; font-weight: 700; color: white; display: flex; align-items: center; }
+.logo span { font-weight: 300; }
+
+.nav-menu { display: flex; gap: 30px; color: white; font-size: 14px; font-weight: 500; }
+.nav-menu a:hover { opacity: 0.8; text-decoration: underline; }
+
+/* === GLOBAL CONTAINER === */
+.main-container {
+    width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* === CARD STYLE === */
+.section-title {
+    background: white;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    margin-top: 20px;
+    border-radius: 4px 4px 0 0;
+}
+
+.card-white {
+    background: white;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+/* === GRID PRODUK (BELANJA) === */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+    padding: 10px 0;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    transition: transform 0.1s;
+    cursor: pointer;
+    display: block;
+}
+
+.product-card:hover {
+    border: 1px solid var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.prod-img { width: 100%; height: 190px; object-fit: cover; background: #eee; }
+.prod-info { padding: 10px; }
+.prod-title { font-size: 14px; line-height: 1.4; height: 40px; overflow: hidden; margin-bottom: 5px; color: #333; }
+.prod-price { color: var(--primary); font-size: 16px; font-weight: 600; }
+.prod-sold { font-size: 12px; color: var(--text-grey); margin-top: 5px; }
+
+/* === FORM CHECKOUT STYLE === */
+.address-stripe { height: 3px; background: repeating-linear-gradient(45deg, #f64545, #f64545 30px, #0b3d91 30px, #0b3d91 60px); margin-bottom: 20px; }
+
+.form-row { display: grid; grid-template-columns: 150px 1fr; gap: 20px; margin-bottom: 20px; align-items: center; }
+.form-row label { font-size: 14px; color: #555; text-align: right; }
+.form-input, .form-select, .form-area {
+    width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 2px; outline: none; transition: 0.3s;
+}
+.form-input:focus, .form-area:focus { border-color: var(--primary); }
+
+.checkout-footer {
+    position: sticky; bottom: 0; background: white; padding: 20px 0;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05); display: flex; justify-content: flex-end;
+}
+.btn-primary {
+    background: var(--primary); color: white; border: none; padding: 12px 60px; font-weight: 600; cursor: pointer; border-radius: 2px;
+}
+.btn-primary:hover { background: #082866; }
+
+/* === TABLE STYLE === */
+.table-container { width: 100%; overflow-x: auto; }
+.custom-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.custom-table th { text-align: left; padding: 15px; background: #fafafa; color: #888; border-bottom: 1px solid #eee; }
+.custom-table td { padding: 15px; border-bottom: 1px solid #eee; }
+.status-badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+.status-success { background: #dff0d8; color: #3c763d; }
+.status-pending { background: #fcf8e3; color: #8a6d3b; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav-container, .main-container { width: 100%; }
+    .nav-menu { display: none; } /* Hide menu di HP sederhana */
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .form-row { grid-template-columns: 1fr; text-align: left; }
+    .form-row label { text-align: left; }
+}

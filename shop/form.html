@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - NadzaStore</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/form.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">Nadza<span>Store</span></a>
+            <div class="nav-menu">
+                <a href="belanja.html">Kembali Belanja</a>
+                <a href="tabel.html">Pesanan Saya</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container checkout-wrapper">
+        
+        <div class="card-form" data-aos="fade-up" data-aos-duration="800">
+            <div class="address-stripe"></div>
+            
+            <div class="card-header">
+                <i class="fas fa-map-marked-alt" style="color: var(--primary); font-size: 22px;"></i>
+                <h3>Alamat Pengiriman</h3>
+            </div>
+            
+            <div class="card-body">
+                <form id="checkout-form" onsubmit="event.preventDefault();">
+                    <div class="form-group">
+                        <label>Nama Penerima</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="input-nama" class="form-input" placeholder="Masukkan nama lengkap" required>
+                            <i class="fas fa-user input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <div class="input-wrapper">
+                            <input type="tel" class="form-input" placeholder="Contoh: 08123456789" required>
+                            <i class="fas fa-phone-alt input-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alamat Lengkap</label>
+                        <div class="input-wrapper">
+                            <textarea class="form-area" rows="3" placeholder="Nama Jalan, No. Rumah, RT/RW, Kecamatan..." required></textarea>
+                            <i class="fas fa-home input-icon"></i>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card-form" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
+            <div class="card-header">
+                <i class="fas fa-shopping-bag" style="color: var(--primary); font-size: 22px;"></i>
+                <h3>Rincian Pesanan</h3>
+            </div>
+            
+            <div class="card-body">
+                <div class="order-item">
+                    <div class="img-wrapper">
+                        <img id="gambar-produk" src="https://placehold.co/100?text=IMG" alt="Produk">
+                    </div>
+                    
+                    <div class="item-details" style="flex: 1;">
+                        <h4 id="nama-produk">Memuat Produk...</h4>
+                        <span class="variant">Variasi: Original</span>
+                        <div style="font-size: 13px; color: #64748b; margin-top: 4px;">
+                            <span id="harga-satuan">Rp0</span> x 1 pcs
+                        </div>
+                    </div>
+                    
+                    <div class="item-total">
+                        <span id="total-harga">Rp0</span>
+                    </div>
+                </div>
+                
+                <hr style="border: 0; border-top: 1px dashed #cbd5e1; margin: 25px 0;">
+
+                <div class="form-group">
+                    <label>Metode Pembayaran</label>
+                    <div class="payment-grid">
+                        <label class="payment-card">
+                            <input type="radio" name="pembayaran" value="Transfer Bank" checked>
+                            <div class="payment-content">
+                                <i class="fas fa-university payment-icon"></i>
+                                <div class="payment-text">
+                                    <span style="font-weight: 600; font-size: 14px;">Transfer Bank</span>
+                                    <span style="font-size: 11px; color: #64748b;">Cek Otomatis</span>
+                                </div>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="pembayaran" value="COD (Bayar Ditempat)">
+                            <div class="payment-content">
+                                <i class="fas fa-hand-holding-usd payment-icon"></i>
+                                <div class="payment-text">
+                                    <span style="font-weight: 600; font-size: 14px;">COD</span>
+                                    <span style="font-size: 11px; color: #64748b;">Bayar di Tempat</span>
+                                </div>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="checkout-footer">
+        <div class="main-container footer-content" style="display: flex; justify-content: flex-end; align-items: center; gap: 30px; margin: 0 auto; max-width: 800px; padding: 0 24px;">
+            <div style="text-align: right;">
+                <div style="font-size: 12px; color: #64748b;">Total Pembayaran</div>
+                <div id="total-bayar-bawah" class="price-total">Rp0</div>
+            </div>
+            <button onclick="simpanPesanan()" class="btn-primary" id="btn-checkout">
+                Buat Pesanan <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // 1. Inisialisasi Animasi AOS
+        AOS.init();
+
+        // 2. Logic Ambil Data dari URL
+        const params = new URLSearchParams(window.location.search);
+        const nama = params.get('nama');
+        const harga = params.get('harga');
+        const img = params.get('img'); // Ambil link gambar dari URL jika ada
+
+        // Format Rupiah
+        const formatRupiah = (angka) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency', currency: 'IDR', minimumFractionDigits: 0
+            }).format(angka);
+        };
+
+        // Isi Data ke Halaman
+        if (nama && harga) {
+            document.getElementById('nama-produk').innerText = nama;
+            
+            // Cek jika ada gambar, jika tidak pakai placeholder
+            if (img) {
+                document.getElementById('gambar-produk').src = img;
+            } else {
+                // Gambar default jika tidak ada di URL
+                document.getElementById('gambar-produk').src = 'https://placehold.co/100/e2e8f0/1e293b?text=Produk';
+            }
+
+            const hargaFmt = formatRupiah(harga);
+            document.getElementById('harga-satuan').innerText = hargaFmt;
+            document.getElementById('total-harga').innerText = hargaFmt;
+            document.getElementById('total-bayar-bawah').innerText = hargaFmt;
+        } else {
+            // Jika user buka form.html langsung tanpa pilih barang
+            document.getElementById('nama-produk').innerText = "Keranjang Kosong";
+            document.getElementById('btn-checkout').disabled = true;
+            document.getElementById('btn-checkout').style.opacity = "0.5";
+            document.getElementById('btn-checkout').innerText = "Pilih Produk Dulu";
+        }
+
+        // 3. Logic Simpan Pesanan
+        function simpanPesanan() {
+            const namaProduk = document.getElementById('nama-produk').innerText;
+            const totalHarga = document.getElementById('total-bayar-bawah').innerText;
+            const inputNama = document.getElementById('input-nama').value;
+            const metodeBayar = document.querySelector('input[name="pembayaran"]:checked').value;
+
+            if(inputNama.trim() === "") {
+                // Efek getar jika nama kosong (Simple visual cue)
+                document.getElementById('input-nama').focus();
+                alert("Mohon isi Nama Penerima dulu ya!");
+                return;
+            }
+
+            // Ubah tombol jadi Loading
+            const btn = document.getElementById('btn-checkout');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            btn.disabled = true;
+
+            // Simulasi loading 1.5 detik biar keren
+            setTimeout(() => {
+                const pesananBaru = {
+                    id: '#ORD-' + Math.floor(Math.random() * 10000), 
+                    produk: namaProduk,
+                    total: totalHarga,
+                    tanggal: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+                    status: 'Belum Bayar' 
+                };
+
+                let riwayat = JSON.parse(localStorage.getItem('riwayatPesanan')) || [];
+                riwayat.unshift(pesananBaru);
+                localStorage.setItem('riwayatPesanan', JSON.stringify(riwayat));
+
+                alert("Pesanan Berhasil Dibuat! \nMetode: " + metodeBayar);
+                window.location.href = 'tabel.html';
+            }, 1500);
+        }
+
+        // Hamburger Menu Logic
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+        if(hamburger) {
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navMenu.classList.toggle("active");
+            });
+        }
+    </script>
+</body>
+</html>

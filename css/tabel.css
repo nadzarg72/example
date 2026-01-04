@@ -1,0 +1,192 @@
+/* css/tabel.css */
+
+/* === CARD HEADER === */
+.table-card {
+    padding: 0; /* Reset padding card bawaan biar header nempel */
+    overflow: hidden; /* Biar border radius ga kepotong */
+}
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    background: #fff;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.title-icon {
+    font-size: 24px;
+    color: var(--primary);
+    background: #e3f2fd;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.card-header-flex h2 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text-dark);
+}
+
+/* Tombol Reset Kecil */
+.btn-reset {
+    background: #fee2e2;
+    color: #ef4444;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-reset:hover {
+    background: #fecaca;
+}
+
+/* === TABEL MODERN === */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 800px; /* Agar tidak gepeng di HP */
+}
+
+.custom-table thead {
+    background: #f8fafc;
+}
+
+.custom-table th {
+    text-align: left;
+    padding: 18px 25px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.custom-table td {
+    padding: 20px 25px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+/* Efek Hover Baris */
+.custom-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #f8fbff; /* Biru sangat muda */
+    transform: scale(1.002); /* Sedikit zoom */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    z-index: 10;
+    position: relative;
+}
+
+/* === STATUS BADGES (PILL SHAPE) === */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background-color: #fff7ed;
+    color: #c2410c; /* Orange Dark */
+    border: 1px solid #ffedd5;
+}
+
+.status-success {
+    background-color: #f0fdf4;
+    color: #15803d; /* Green Dark */
+    border: 1px solid #dcfce7;
+}
+
+/* === ACTION BUTTON === */
+.btn-action {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.3s;
+}
+
+.btn-action:hover {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(11, 61, 145, 0.2);
+}
+
+/* === EMPTY STATE (TAMPILAN KOSONG) === */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 60px;
+    color: #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #94a3b8;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.btn-shop-now {
+    background: var(--primary);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 15px rgba(11, 61, 145, 0.3);
+    transition: 0.3s;
+}
+
+.btn-shop-now:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(11, 61, 145, 0.4);
+}

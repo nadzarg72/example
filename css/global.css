@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* --- COLOR PALETTE --- */
+    --primary: #0b3d91;       
+    --primary-dark: #06255B;  
+    --primary-light: #e3f2fd; 
+    --accent: #FFD700;        
+    
+    /* --- BACKGROUNDS (Animated) --- */
+    --bg-body: #f8f9fa;
+    
+    /* --- TYPOGRAPHY --- */
+    --text-dark: #1e293b;
+    --text-grey: #64748b;
+    --white: #ffffff;
+    
+    /* --- UTILS --- */
+    --border: #e2e8f0;
+    --radius: 16px; /* Lebih rounded */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+    --shadow-glow: 0 0 20px rgba(11, 61, 145, 0.2);
+    
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { 
+    font-family: 'Poppins', sans-serif;
+    /* ANIMATED BACKGROUND */
+    background: linear-gradient(-45deg, #f8f9fa, #eef2f6, #e0e7ff, #f0f9ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-dark); 
+    padding-top: 100px;
+    padding-bottom: 40px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+a { text-decoration: none; color: inherit; transition: var(--transition); }
+ul { list-style: none; }
+
+/* --- NAVBAR GLASSMORPHISM (ULTRA) --- */
+.navbar {
+    background: rgba(255, 255, 255, 0.8); /* Ubah jadi putih transparan agar terlihat modern */
+    backdrop-filter: blur(25px) saturate(200%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%);
+    height: 80px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease;
+}
+
+/* Navbar Hide on Scroll Style */
+.navbar.hidden { transform: translateY(-100%); }
+
+.nav-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    height: 100%;
+}
+
+.logo { 
+    font-size: 26px; 
+    font-weight: 800; 
+    color: var(--primary); /* Logo warna biru */
+    display: flex; 
+    align-items: center; 
+    letter-spacing: -1px;
+}
+.logo span { color: var(--accent); }
+
+.nav-menu { 
+    display: flex; 
+    gap: 40px; 
+    color: var(--text-dark); 
+    font-weight: 500; 
+}
+
+.nav-menu a { position: relative; font-size: 15px; }
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after { width: 100%; }
+
+/* --- HAMBURGER MENU --- */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--primary);
+    transition: all 0.3s ease-in-out;
+    border-radius: 3px;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    .nav-menu {
+        position: fixed;
+        left: 0; top: 0;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        width: 100%; height: 100vh;
+        align-items: center; justify-content: center;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: all 0.5s ease;
+    }
+    .nav-menu.active { transform: translateY(0); opacity: 1; }
+    
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
